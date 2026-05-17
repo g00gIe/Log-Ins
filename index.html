@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Logs-In | Operator Access</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero-panel">
+        <p class="eyebrow">Logs-In</p>
+        <h1>Internal log access for incident-first teams.</h1>
+        <p class="lead">
+          A fast landing page for operators who need failed sign-ins, request
+          trails, and privileged session health in one place.
+        </p>
+
+        <div class="hero-grid">
+          <article class="feature-card">
+            <p class="feature-label">Realtime Audit</p>
+            <h2>Watch access events stream in without leaving the dashboard.</h2>
+          </article>
+          <article class="feature-card">
+            <p class="feature-label">Signal Check</p>
+            <ul class="signal-list">
+              <li>Latency drift: stable</li>
+              <li>Alert queue: 03 pending</li>
+              <li>Failed admin sign-ins: 11</li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="notice">
+          Privileged operator accounts can unlock the incident flag panel.
+        </p>
+      </section>
+
+      <section class="login-panel" aria-labelledby="login-title">
+        <div class="panel-glow" aria-hidden="true"></div>
+        <p class="chip">Secure Landing</p>
+        <h2 id="login-title">Operator Sign In</h2>
+        <p class="login-copy">
+          Use your assigned credentials to access the internal response board.
+        </p>
+
+        <form id="login-form" autocomplete="off">
+          <label for="username">Username</label>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            placeholder="operator"
+            required
+          />
+
+          <label for="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            placeholder="Enter passphrase"
+            required
+          />
+
+          <button type="submit">Open Dashboard</button>
+        </form>
+
+        <p class="status" id="status" data-state="idle" aria-live="polite">
+          Awaiting credentials.
+        </p>
+
+        <section class="flag-panel" id="flag-panel" hidden>
+          <p class="flag-label">Incident Flag</p>
+          <code id="flag-output"></code>
+        </section>
+
+        <p class="tiny-hint">Meow</p>
+      </section>
+    </main>
+
+    <script src="index.js"></script>
+  </body>
+</html>
